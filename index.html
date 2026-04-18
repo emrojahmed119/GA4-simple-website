@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Classic Haven | Elegant & Simple Website for GA4</title>
+  <!-- Google Fonts: Modern + Classic pair -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f9f5ef 0%, #ede7dd 100%);
+      font-family: 'Inter', sans-serif;
+      color: #2c241a;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* classic texture & soft shadow */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    /* header styling */
+    .classic-header {
+      text-align: center;
+      margin-bottom: 3rem;
+      border-bottom: 2px solid #d4c5ae;
+      padding-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .classic-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #5e3a1f, #b97f44);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .tagline {
+      font-size: 1.1rem;
+      color: #7c5f3a;
+      font-weight: 400;
+      border-top: 1px dashed #d4c5ae;
+      display: inline-block;
+      padding-top: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    /* grid & card design */
+    .grid-2col {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+
+    .card {
+      flex: 1;
+      min-width: 260px;
+      background: #fffef7;
+      border-radius: 28px;
+      box-shadow: 0 15px 30px -12px rgba(0,0,0,0.1);
+      padding: 1.8rem;
+      transition: all 0.25s ease;
+      border: 1px solid #e9dfcf;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 25px 35px -16px rgba(88, 57, 28, 0.2);
+      border-color: #cfba98;
+    }
+
+    .card-icon {
+      font-size: 2.8rem;
+      color: #b87c41;
+      margin-bottom: 1.2rem;
+    }
+
+    .card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #4b341d;
+      margin-bottom: 1rem;
+      letter-spacing: -0.2px;
+    }
+
+    .card p {
+      color: #4f4236;
+      margin-bottom: 1.2rem;
+      font-weight: 400;
+    }
+
+    .btn-soft {
+      display: inline-block;
+      background: transparent;
+      border: 1px solid #b87c41;
+      color: #b87c41;
+      padding: 0.5rem 1.2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: 0.2s;
+      margin-top: 0.6rem;
+      cursor: default;
+    }
+
+    .btn-soft i {
+      margin-left: 6px;
+      font-size: 0.75rem;
+    }
+
+    /* hero section (stylish column) */
+    .hero-banner {
+      background: #fff6eb;
+      border-radius: 2.5rem;
+      padding: 2rem 2rem;
+      margin: 2rem 0 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+      border: 1px solid #e9dccf;
+    }
+
+    .hero-text {
+      flex: 2;
+    }
+
+    .hero-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: #3a2a1c;
+      margin-bottom: 1rem;
+    }
+
+    .hero-text p {
+      font-size: 1rem;
+      color: #5b4a38;
+      max-width: 90%;
+    }
+
+    .hero-badge {
+      flex: 1;
+      background: #e9dbc9;
+      border-radius: 2rem;
+      padding: 1.2rem;
+      text-align: center;
+    }
+
+    .ga4-code {
+      background: #2f2a24;
+      color: #f2e5d4;
+      font-family: monospace;
+      padding: 1rem;
+      border-radius: 1.2rem;
+      font-size: 0.8rem;
+      word-break: break-all;
+      margin-top: 0.8rem;
+      border-left: 5px solid #dd9f5c;
+    }
+
+    /* feature section */
+    .feature-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin: 2.5rem 0;
+      justify-content: center;
+    }
+
+    .feature-item {
+      background: rgba(255, 248, 235, 0.7);
+      backdrop-filter: blur(2px);
+      border-radius: 2rem;
+      padding: 1rem 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+      color: #5d3e24;
+      border: 1px solid #e2cfb5;
+    }
+
+    .feature-item i {
+      font-size: 1.4rem;
+      color: #c2823a;
+    }
+
+    /* info box */
+    .info-box {
+      background: #dccfbc4d;
+      border-radius: 2rem;
+      padding: 1.8rem;
+      margin-top: 3rem;
+      text-align: center;
+      border: 1px solid #e2cfb5;
+    }
+
+    .small-note {
+      font-size: 0.85rem;
+      color: #6b5a48;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #dac9b2;
+      font-size: 0.85rem;
+      color: #7e6a51;
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #cfba98, transparent);
+      margin: 1rem 0;
+    }
+
+    @media (max-width: 750px) {
+      .classic-header h1 {
+        font-size: 2.3rem;
+      }
+      .hero-text p {
+        max-width: 100%;
+      }
+      .grid-2col {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  
+  <!-- classic header -->
+  <div class="classic-header">
+    <h1>Classic <span style="font-weight:400">Haven</span></h1>
+    <div class="tagline">
+      <i class="fas fa-feather-alt"></i> Simplicity • Elegance • Trust
+    </div>
+  </div>
+
+  <!-- hero section: essential info for GA4 setup -->
+  <div class="hero-banner">
+    <div class="hero-text">
+      <h2><i class="fas fa-chart-line" style="color:#c2823a;"></i> Ready to set up GA4?</h2>
+      <p>Google Analytics 4 (GA4) requires a functional website to get started. Use this classic, stylish site to add your measurement ID and begin tracking user insights, events, and conversions.</p>
+      <div class="ga4-code" id="ga4DemoBox">
+        <i class="fab fa-google"></i> <strong>Google Analytics 4 - Example ID:</strong> G-XXXXXXXXXX<br>
+        <span style="font-size:0.75rem; opacity:0.8;">Replace this with your actual GA4 tracking ID.</span>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <i class="fas fa-chart-simple" style="font-size: 2.2rem; color:#9c6e3e;"></i>
+      <p style="margin-top: 8px; font-weight:600;">Step 1:<br>Create GA4 Property</p>
+      <small>Then add the code to your website</small>
+    </div>
+  </div>
+
+  <!-- card content: rich information for GA4 -->
+  <div class="grid-2col">
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-palette"></i></div>
+      <h3>Timeless Design</h3>
+      <p>Warm earth tones, elegant typography, and subtle shadows. Every element is crafted to be both classic and fully compatible with modern GA4 measurement.</p>
+      <span class="btn-soft">Explore <i class="fas fa-arrow-right"></i></span>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-chart-pie"></i></div>
+      <h3>GA4 Ready</h3>
+      <p>Easily integrate global site tag (gtag.js) to track pageviews, scrolls, outbound clicks, and conversions. Monitor your business growth with powerful analytics.</p>
+      <span class="btn-soft">Integration <i class="fas fa-code"></i></span>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-leaf"></i></div>
+      <h3>Nature & Balance</h3>
+      <p>Fully responsive, mobile-friendly, and SEO-ready HTML markup. The perfect environment to set up GA4 and validate your property.</p>
+      <span class="btn-soft">Learn more <i class="fas fa-graduation-cap"></i></span>
+    </div>
+  </div>
+
+  <!-- attractive feature badges -->
+  <div class="feature-row">
+    <div class="feature-item"><i class="fas fa-check-circle"></i> Ideal for GA4 account verification</div>
+    <div class="feature-item"><i class="fas fa-mobile-alt"></i> Fully responsive & fast</div>
+    <div class="feature-item"><i class="fas fa-tachometer-alt"></i> Clean code & quick loading</div>
+  </div>
+
+  <!-- blog / article style content (useful for GA4 content grouping) -->
+  <div style="background: #fffcf5; border-radius: 2rem; padding: 2rem; margin: 2rem 0; box-shadow: 0 5px 12px rgba(0,0,0,0.03);">
+    <h3 style="font-family: 'Playfair Display', serif; font-size: 1.7rem; display: flex; gap: 10px; align-items: center;"><i class="fas fa-newspaper" style="color:#b87c41;"></i> Featured: Digital Hospitality</h3>
+    <p style="margin-top: 0.7rem;">Every visit to a classic website can be analyzed through GA4. Track user engagement, scroll depth, outbound clicks, and custom events. Read the insights below to customize your analytics strategy.</p>
+    <hr>
+    <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1rem;">
+      <div style="flex:1; min-width: 180px;">
+        <i class="fas fa-quote-left" style="color:#cfaa7a;"></i>
+        <p style="font-style: italic; margin-top: 0.3rem;">"A beautiful website not only attracts visitors but also empowers businesses by analyzing user behavior through GA4."</p>
+        <span style="font-weight: 600;">— Classic Design Team</span>
+      </div>
+      <div style="flex:2">
+        <p><i class="fas fa-chart-line"></i> <strong>GA4 Tips:</strong> Page views, scrolls, and clicks are captured by default. Use custom dimensions to track browser language, theme preference, or user roles. This classic design looks stunning on any GA4 dashboard.</p>
+        <div style="background: #e7daca; border-radius: 20px; padding: 12px 16px; margin-top: 1rem;">
+          <i class="fas fa-code"></i> <strong>gtag event example:</strong>  <span style="font-family: monospace;">gtag('event', 'generate_lead', { 'value': 50, 'currency': 'USD' });</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GA4 setup guide - informative box -->
+  <div class="info-box">
+    <i class="fas fa-chalkboard-user" style="font-size: 1.8rem; color: #b87c41;"></i>
+    <h3 style="font-family: 'Playfair Display', serif; margin: 0.5rem 0;">🔧 Step-by-Step GA4 Account Setup</h3>
+    <p style="max-width: 700px; margin: 0.8rem auto;">
+      <strong>Step 1:</strong> Go to <strong>Google Analytics</strong> website and sign in with your Google account. <br>
+      <strong>Step 2:</strong> Create a new GA4 property and select "Web" as the platform. <br>
+      <strong>Step 3:</strong> Enter this website’s URL (or your own domain) — e.g., https://yourdomain.com. <br>
+      <strong>Step 4:</strong> Copy the tracking ID (format: G-XXXXXXXXXX) and paste it into the <code>&lt;head&gt;</code> section of your site using the gtag.js snippet. <br>
+      <strong>Step 5:</strong> Verify real-time visits in GA4 reports. 🎉
+    </p>
+    <div class="small-note">
+      <span><i class="fas fa-check-circle"></i> A valid website URL is required to create GA4 property</span>
+      <span><i class="fas fa-globe"></i> Upload this HTML file to any web host or use locally</span>
+    </div>
+  </div>
+
+  <!-- extra classic text & visual elements (rich content for GA4) -->
+  <div style="margin: 2.5rem 0 1rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+    <div>
+      <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem;">📈 Start your data journey today</h3>
+      <p>This simple yet refined website is pre-configured for GA4 integration. Add your measurement ID and unlock insights.</p>
+    </div>
+    <div style="background: #f2e5d6; border-radius: 60px; padding: 0.5rem 1.2rem;">
+      <i class="fas fa-heart" style="color:#be7c3a;"></i>  Free classic template
+    </div>
+  </div>
+
+  <!-- footer + demo global site tag (commented out, user can activate) -->
+  <footer>
+    <p><i class="far fa-copyright"></i> Classic Haven — A GA4-ready sample website. Replace the tracking ID with your own.</p>
+    <p style="margin-top: 8px;">
+      <i class="fab fa-google"></i> GA4 Resources | 
+      <i class="fas fa-code-branch"></i> Easy integration
+    </p>
+    <!-- Demo GA4 code (commented out, user can uncomment and add real ID)
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    -->
+  </footer>
+  <div style="text-align: center; font-size: 0.7rem; margin-top: 1rem; color: #8f7a60;">
+    <i class="fas fa-info-circle"></i> Paste your own GA4 tracking ID in the demo box above and uncomment the gtag snippet in the footer to start collecting data.
+  </div>
+</div>
+
+<!-- simple UI demo interactions (educational, no real GA4 tracking without ID) -->
+<script>
+  (function() {
+    console.log("✨ Classic Haven website ready. Add your GA4 measurement ID to activate analytics.");
+    // soft buttons show demo message (educational only)
+    const btns = document.querySelectorAll('.btn-soft');
+    btns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        console.log("💡 [Demo] A 'button_click' event could be sent to GA4 once gtag is implemented.");
+        alert("🔍 This is a demo website. To connect GA4, add your tracking ID to the head section using the gtag script.");
+      });
+    });
+    // hero badge interaction
+    const badgeDiv = document.querySelector('.hero-badge');
+    if(badgeDiv) {
+      badgeDiv.style.cursor = 'pointer';
+      badgeDiv.addEventListener('click', () => {
+        console.log("ℹ️ GA4 Setup Guide: Create a GA4 property and provide this site's URL.");
+      });
+    }
+    // optional: show a friendly note about GA4 ID replacement
+    const gaCodeBox = document.getElementById('ga4DemoBox');
+    if(gaCodeBox) {
+      gaCodeBox.addEventListener('click', () => {
+        alert("Replace G-XXXXXXXXXX with your actual GA4 measurement ID to start tracking.");
+      });
+    }
+  })();
+</script>
+</body>
+</html>
